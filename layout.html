@@ -1,0 +1,69 @@
+<main id="tw">
+  <header class="mast">
+    <div class="brand">
+      <svg width="44" height="44" viewBox="-24 -24 48 48" aria-hidden="true">
+        <path fill="#1f2d38" stroke="#9eb9ff" stroke-width="1.5" d="M0-21L18-10V10L0 21-18 10V-10Z"/>
+        <g stroke="#aacadf" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M0-15V-3L10 3M0-3L-10 3M-12-6L-5-2M12-6L5-2M0 3V13"/><path d="M-10 8L0 3 10 8"/></g>
+        <circle r="3" cy="-4" fill="#eece8b"/>
+      </svg>
+      <div><h1>Territory of Whispers</h1><p id="subtitle">You play Blue against five simulated rivals.</p></div>
+    </div>
+    <nav aria-label="Match controls"><small id="saved"></small>
+      <button type="button" id="guide-btn" aria-expanded="false" aria-controls="guide" data-do="guide">How to play</button>
+      <button type="button" id="replace-btn" aria-expanded="false" aria-controls="replace" data-do="replace">New match</button>
+    </nav>
+  </header>
+  <section id="replace" hidden class="panel">
+    <h2>Start over?</h2><p>This replaces the local match. Keep this map to replay the draft, or generate another.</p>
+    <div class="actions"><button data-do="cancel">Keep playing</button><button data-do="replay">Replay this map</button><button data-do="new" class="primary">New map</button></div>
+  </section>
+  <section id="guide" hidden class="panel">
+    <div class="strip"><h2>How to play</h2><button data-do="guide">Close guide</button></div>
+    <div class="guide-grid">
+      <div><h3>Choose twice</h3><p>Preview the six goals to compare homes. Claim a start, then a secret goal. Each open choice is guaranteed. If several players pick the same option, a random winner gets it. The others choose again.</p></div>
+      <div><h3>Talk, move, act</h3><p>Ask one rival about their plans or skip. Their answer may mislead you. If they offer a trade, accepting moves both items immediately. Private conversations disappear when you leave.</p></div>
+      <div><h3>Keep your mill stocked</h3><p>One grain at home gives one step. Two give two. Walking costs no grain. Anyone can cross borders, take a spare grain from another market or spend it to build a road.</p></div>
+      <div><h3>Read the map</h3><p>Blue’s wave marks your position. Choose a site on the map or in the destination list. Blue tiles are in reach. For a distant site you walk partway. Choose one action where you stop, then end your turn.</p></div>
+      <div><h3>Work the land</h3><p>Only square plot markers count. Grow forests even on dry land, or use a reusable spade to dig a farm. Irrigated farms and wetlands need water. A market can replace a missing spade.</p></div>
+      <div><h3>Build roads</h3><p>Visit a market to connect it to any other market or cut a road. Building costs one grain at the market you stand on. Both road goals test what would happen if a market closed. You never have to close it yourself.</p></div>
+      <div><h3>Redirect water</h3><p>Every territory has one spring. Stand on the round spring marker to change where it flows. A numbered drop shows how many springs feed that basin. The basin waters local plots and stores enough for one dry round.</p></div>
+      <div><h3>Watch your rivals</h3><p>Play to dusk runs the remaining turns in a round. Play to my turn runs the next rivals until you act. The starting player rotates, so you may need both buttons. Public moves show who changed the map.</p></div>
+      <div><h3>Win alone at dusk</h3><p>All six act before victory is checked. One qualifying goal wins for its owner, whoever made the move. If goals overlap, everyone gets another round and one extra step per contested round, up to three. The opener moves to the back each round.</p></div>
+    </div>
+  </section>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="seats"></div>
+  <div class="stage">
+    <section id="scoreboard" class="panel records" aria-labelledby="goal-title">
+      <div class="strip"><h2 id="goal-title">Potential goals</h2><span id="record-note"></span></div>
+      <div id="goals"></div>
+    </section>
+    <section class="panel chart" aria-label="Territory map">
+      <div class="mapbar">
+        <span id="board-number"></span>
+        <div class="layers" role="group" aria-label="Map layers">
+          <button data-do="layer" data-v="all">All</button>
+          <button data-do="layer" data-v="water">Water</button>
+          <button data-do="layer" data-v="land">Land</button>
+          <button data-do="layer" data-v="roads">Roads</button>
+        </div>
+        <div class="layers">
+          <button data-do="out" title="Zoom out" aria-label="Zoom out">−</button>
+          <button data-do="fit" title="Fit map" aria-label="Fit map">Fit</button>
+          <button data-do="in" title="Zoom in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <div id="viewport">
+        <svg id="board" viewBox="0 0 820 534" tabindex="0" role="group" aria-label="Map of six territories. Use arrow keys to explore. Press Enter to select." aria-describedby="tile-info"></svg>
+      </div>
+      <div id="legend"></div>
+      <div id="tile-info" aria-live="polite"></div>
+    </section>
+    <section class="panel hand" aria-label="Your decisions"><div id="hand"></div></section>
+  </div>
+  <section id="chronicle" class="panel records" hidden>
+    <div class="strip"><h2>Public moves</h2><span id="log-note"></span></div>
+    <div id="log"></div>
+  </section>
+  <div id="error" role="alert" hidden></div>
+</main>
